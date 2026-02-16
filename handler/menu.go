@@ -13,11 +13,7 @@ func Start(products []model.Product) {
 	var cart []model.Product
 
 	for {
-		fmt.Println("\n===== Kopi Tuku =====")
-		fmt.Println("1. Menu")
-		fmt.Println("2. Keranjang")
-		fmt.Println("0. Keluar")
-		fmt.Print("Pilih menu: ")
+		showMenu()
 
 		input := util.ReadInput()
 
@@ -37,6 +33,15 @@ func Start(products []model.Product) {
 			fmt.Println("Pilihan tidak valid!")
 		}
 	}
+}
+func showMenu() {
+	defer func() {
+		fmt.Println("\n0. Keluar")
+		fmt.Print("\nPilih menu: ")
+	}()
+	fmt.Println("===== Kopi Tuku =====")
+	fmt.Println("\n1. Menu")
+	fmt.Println("2. Keranjang")
 }
 func showCategories(products []model.Product, cart *[]model.Product) {
 	categoriesMap := make(map[string]bool)
